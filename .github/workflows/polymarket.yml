@@ -1,0 +1,35 @@
+name: Build Polymarket feed
+
+on:
+  schedule:
+    - cron: "47 */4 * * *"   # 每 4 小时一次 (UTC)
+  workflow_dispatch:          # 允许在 Actions 页面手动运行
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polymarket-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 只用标准库, 不需要 pip install
+      - run: python3 polymarket.py
+      - name: Commit
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          # 快照每次都会变, 必须提交, 否则下次运行没有 24 小时前的数据可比
+          git add data/polymarket_state.json docs/polymarket.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "update polymarket feed"
+          # 期刊 feed 的 workflow 也会推送, 先 rebase 再推
+          git pull --rebase
+          git push
