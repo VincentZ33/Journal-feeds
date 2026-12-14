@@ -10,6 +10,7 @@
 只用标准库，不需要 pip install。
 """
 
+import gzip
 import json
 import os
 import sys
@@ -45,9 +46,17 @@ GAMMA = "https://gamma-api.polymarket.com/events"
 def http_get_json(url, retries=3):
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "journal-feeds/1.0"})
+            # limit > 50 的 /events 请求必须声明接受 gzip, 否则返回 406
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "journal-feeds/1.0",
+                "Accept": "application/json",
+                "Accept-Encoding": "gzip",
+            })
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+                body = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                return json.loads(body)
         except Exception as e:  # noqa: BLE001
             if i == retries - 1:
                 raise
@@ -221,7 +230,9 @@ def run(fetch=fetch_events, now=None):
     markets = {}
     for tag in TAGS:
         try:
-            markets.update(extract_markets(fetch(tag), tag))
+            got = extract_markets(fetch(tag), tag)
+            print(f"tag {tag}: {len(got)} markets")
+            markets.update(got)
         except Exception as e:  # noqa: BLE001
             print(f"tag {tag} failed: {e}", file=sys.stderr)
     if not markets:
