@@ -1,0 +1,19 @@
+name: pm-debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://gamma-api.polymarket.com
+          t(){ echo "== $1"; curl -s -o /tmp/o -w "%{http_code}\n" "${@:2}" "$1"; head -c 300 /tmp/o; echo; }
+          t "$B/events?limit=2"
+          t "$B/events?limit=2" -H "Accept: application/json"
+          t "$B/events?limit=2&tag_slug=politics"
+          t "$B/events?limit=2&tag_slug=politics&active=true&closed=false"
+          t "$B/events?limit=2&order=volume24hr&ascending=false"
+          t "$B/events?limit=200&closed=false"
+          t "$B/events/keyset?limit=2&tag_slug=politics&closed=false"
+          t "$B/tags?limit=200" -H "Accept: application/json"
+          python3 -c "import urllib.request as u;r=u.urlopen(u.Request('$B/events?limit=2',headers={'User-Agent':'journal-feeds/1.0'}));print('py',r.status)" || true
+          python3 -c "import urllib.request as u;r=u.urlopen(u.Request('$B/events?limit=2',headers={'User-Agent':'journal-feeds/1.0','Accept':'application/json'}));print('py+accept',r.status)" || true
