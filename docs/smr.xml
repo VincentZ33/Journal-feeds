@@ -4,7 +4,14 @@
     <title>Sociological Methods &amp; Research</title>
     <link>https://portal.issn.org/resource/ISSN/0049-1241</link>
     <description>Sociological Methods &amp; Research 最新文章, 含完整摘要 (非官方)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 15:38:27 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 15:23:32 +0800</lastBuildDate>
+    <item>
+      <title>Measuring Income in the World Values Survey and the European Values Study: Rank-Based Imputation With Income Distributions</title>
+      <link>https://doi.org/10.1177/00491241261517274</link>
+      <guid isPermaLink="false">doi:10.1177/00491241261517274</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0800</pubDate>
+      <description><![CDATA[<p>Marco Pastor Mayo</p><p>Income is a central factor in the social sciences, making it important for researchers to have reliable and comparable income measures in cross-national survey datasets. However, income items often have limited comparability because they use different currencies and scales in the question. This article outlines a rank-based imputation approach to obtain the net income of respondents in the World Values Survey (WVS) and the European Values Study (EVS) by first imputing their percentile based on their rank within the survey sample, and then matching it with income data from the World Income Inequality Database (WIID). The article further discusses approaches to measuring income position: rank, ratio, difference and absolute. The features of these measures are exemplified in analyses of support for redistribution and life satisfaction. The accompanying code provides the methodology for the income imputation that can be used in future studies of the WVS and the EVS.</p><p><i>Sociological Methods &amp; Research · Ahead of Print</i></p><p>DOI: <a href="https://doi.org/10.1177/00491241261517274">10.1177/00491241261517274</a></p>]]></description>
+    </item>
     <item>
       <title>Beyond the Name: Selecting White, Black, and African Immigrant Names for Experimental Studies</title>
       <link>https://doi.org/10.1177/00491241261497672</link>
@@ -207,13 +214,6 @@
       <guid isPermaLink="false">doi:10.1177/00491241251414876</guid>
       <pubDate>Thu, 22 Jan 2026 08:00:00 +0800</pubDate>
       <description><![CDATA[<p>Eric W. Schoon</p><p>Researchers routinely face suspicion during fieldwork. This article presents findings from interviews with 34 ethnographers who were suspected of being spies while conducting fieldwork in Turkey. I find that the way the ethnographers experienced and responded to this suspicion depended on whether they reported being questioned about whether they were spies versus accused of spying. Questioning was interpreted as sense-making, and researchers reported several common strategies for addressing the suspicions they faced. Accusations, in contrast, were associated with threats and motivated the researchers to mitigate risks to themselves and their interlocutors. Engaging with scholarship on social cognition, high-risk fieldwork, and reflexivity, I discuss how my findings offer practical insights for navigating suspicion and risk during fieldwork—even in seemingly low-risk environments—and I make the case that interrogating how researchers react to suspicion can help them clarify their positionality and aid reflexivity.</p><p><i>Sociological Methods &amp; Research · Ahead of Print</i></p><p>DOI: <a href="https://doi.org/10.1177/00491241251414876">10.1177/00491241251414876</a></p>]]></description>
-    </item>
-    <item>
-      <title>Benefits of a Pragmatic Approach: Rethinking Measurement Invariance and Composite Scores in Cross-Cultural Research</title>
-      <link>https://doi.org/10.1177/00491241251405869</link>
-      <guid isPermaLink="false">doi:10.1177/00491241251405869</guid>
-      <pubDate>Wed, 17 Dec 2025 08:00:00 +0800</pubDate>
-      <description><![CDATA[<p>Christopher Bratt</p><p>Can aggregated composite scores be used to compare countries or other groups despite measurement non-invariance? We propose a pragmatic approach, emphasizing that measurement invariance is valuable but not strictly necessary for all such comparisons. For descriptive analyses of group differences, composite scores may outperform factor-analytic approaches, because they are more intuitive and can capture multiple dimensions. Using data from the European Social Survey (39 countries, 11 measurement occasions, 546,954 respondents), we examined social and political trust. Composite scores aggregated to the country level were practically indistinguishable from countries’ factor scores based on approximate measurement invariance testing. We conclude that composite scores can suffice for simple group comparisons, though their suitability depends on the data. They can, however, underestimate uncertainty, producing overly narrow confidence intervals. We further show that measurement invariance does not guarantee measurement equivalence. Finally, we highlight how researchers can leverage data even if measurement invariance fails.</p><p><i>Sociological Methods &amp; Research · Ahead of Print</i></p><p>DOI: <a href="https://doi.org/10.1177/00491241251405869">10.1177/00491241251405869</a></p>]]></description>
     </item>
   </channel>
 </rss>
